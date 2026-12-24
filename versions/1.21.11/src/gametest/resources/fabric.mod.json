@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"id": "meanwhile-test",
+	"version": "1.0.0",
+	"name": "Meanwhile tests",
+	"environment": "client",
+	"entrypoints": { "fabric-client-gametest": ["dev.meanwhile.test.MeanwhileGameTest"] },
+	"depends": { "meanwhile": "*", "fabric-client-gametest-api-v1": "*" }
+}

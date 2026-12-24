@@ -1,0 +1,53 @@
+/* Meanwhile project page. Everything else comes from style.css */
+
+.mw-hero .project-actions { margin-bottom: var(--space-6); }
+.mw-note { font-size: 0.9375rem; color: var(--text-secondary); }
+
+.mw-shot {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+
+.mw-features { border-top: 1px solid var(--line); }
+.mw-features h2 { font-size: clamp(1.875rem, 1.6vw + 1.1rem, 2.75rem); margin-bottom: var(--space-2); }
+.mw-features p { font-size: 1.0625rem; max-width: 46ch; }
+
+.mw-row {
+  display: grid;
+  grid-template-columns: 5fr 8fr;
+  gap: var(--space-5);
+  align-items: center;
+  margin-bottom: var(--space-7);
+}
+.mw-row--flip { grid-template-columns: 8fr 5fr; }
+.mw-row--flip > div { order: 2; }
+
+.mw-download { background: var(--bg-alt); border-top: 1px solid var(--line); }
+.mw-download h2 { margin-bottom: var(--space-4); }
+
+.mw-files { margin-bottom: var(--space-5); border-bottom: 1px solid var(--line); }
+.mw-files li {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+.mw-file-name { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; }
+.mw-file-need { font-size: 0.9375rem; color: var(--text-secondary); }
+.mw-link { color: var(--text); border-bottom: 1px solid var(--line-strong); }
+.mw-link:hover { border-color: var(--text); }
+
+@media (max-width: 900px) {
+  .mw-row, .mw-row--flip { grid-template-columns: 1fr; gap: var(--space-3); margin-bottom: var(--space-6); }
+  .mw-row--flip > div { order: 0; }
+}
+
+@media (max-width: 640px) {
+  .mw-hero .project-actions { margin-bottom: var(--space-4); }
+  .mw-files li { grid-template-columns: 1fr; gap: var(--space-1); }
+  .mw-files .project-link { justify-self: start; margin-top: var(--space-1); }
+}
