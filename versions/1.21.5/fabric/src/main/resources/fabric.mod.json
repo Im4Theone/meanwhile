@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "meanwhile",
+	"version": "${version}",
+	"name": "Meanwhile",
+	"description": "Remembers everything you left smelting, brewing and growing, and tells you when it's done.",
+	"authors": [
+		"Im4TheOne"
+	],
+	"contact": {
+		"homepage": "https://im4theone.github.io/meanwhile/",
+		"sources": "https://github.com/Im4Theone/meanwhile"
+	},
+	"license": "MIT",
+	"icon": "assets/meanwhile/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.meanwhile.loader.FabricEntry"
+		]
+	},
+	"mixins": [
+		"meanwhile.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.15.10",
+		"minecraft": "1.21.5",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

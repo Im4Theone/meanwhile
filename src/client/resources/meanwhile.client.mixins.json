@@ -1,7 +1,0 @@
-{
-	"required": true,
-	"package": "dev.meanwhile.mixin",
-	"compatibilityLevel": "JAVA_25",
-	"client": ["AbstractFurnaceMenuAccessor", "OptionsAccessor"],
-	"injectors": { "defaultRequire": 1 }
-}

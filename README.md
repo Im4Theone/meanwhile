@@ -25,7 +25,7 @@ Just play. Anything you open or plant is tracked automatically.
 
 ## Download
 
-Get the file for your Minecraft version from [the project page](https://im4theone.github.io/meanwhile/#download).
+For Fabric, Forge and NeoForge, Minecraft 1.16.5 to 26.4.1. Get the file for your version and loader from [the project page](https://im4theone.github.io/meanwhile/#download).
 
 ## Good to know
 
@@ -33,11 +33,34 @@ Get the file for your Minecraft version from [the project page](https://im4theon
 - It learns about a furnace when you open it. If a hopper adds items later, open it again to update the time.
 - A datapack that changes fuel times can make the "not enough fuel" warning wrong.
 
-Requires [Fabric API](https://modrinth.com/mod/fabric-api). In English, Bulgarian and Russian.
+Fabric needs [Fabric API](https://modrinth.com/mod/fabric-api). Forge and NeoForge need nothing else. In English, Bulgarian and Russian.
+
+## The source
+
+Every version is the same mod, written from one shared source:
+
+- `generator/master` is the code. Lines like `//#if MC>=12000` say which Minecraft versions and loaders get the lines below them (1.20 is 12000, 26.4.1 is 260401).
+- `generator/gen.py` writes a complete project for each version and loader, listed in `generator/versions.py`.
+- `versions/<Minecraft>/<loader>` is what it wrote. Each folder builds on its own.
+- `generator/master/harness` is a tester that plays the game by itself. It is never part of a release.
 
 ## Building
 
-Needs Java 25. The main folder is for Minecraft 26.4.1, `versions/1.21.11` for 1.21.11. Run `gradle build` in either; the mod ends up in its `build/libs`. `gradle runClientGameTest` plays through the tests in a real game.
+Needs JDK 25.
+
+    cd versions/1.21.11/fabric
+    sh gradlew build
+
+The mod ends up in `build/libs`. Use the jar without `-sources` in its name. Forge needs about 4 GB of free memory the first time it builds a version.
+
+To change the mod, edit `generator/master` and write the projects again:
+
+    cd generator
+    python3 gen.py ../out/fabric
+    python3 gen.py ../out/neoforge
+    python3 gen.py ../out/forge
+
+Add versions at the end to write only those: `python3 gen.py ../out/fabric 1.20.1 1.21.11`.
 
 The idea and direction are mine, and the code was written with Claude.
 

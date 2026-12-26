@@ -1,0 +1,53 @@
+plugins {
+	id 'java'
+	id 'net.minecraftforge.gradle' version '7.0.42'
+	id 'net.minecraftforge.renamer' version '1.1.8'
+}
+group = 'dev.meanwhile'
+version = project.mod_version
+base { archivesName = 'meanwhile' }
+// The file name says which version of Minecraft it is for.
+tasks.withType(AbstractArchiveTask).configureEach { archiveVersion = "${project.mod_version}-forge-mc${project.minecraft_version}" }
+
+minecraft {
+	mappings channel: 'official', version: project.minecraft_version
+	runs {
+		configureEach {
+			workingDir = layout.projectDirectory.dir('run')
+			// These versions of Forge hide their launcher from the Gradle plugin.
+			jvmArgs '--add-exports', 'cpw.mods.bootstraplauncher/cpw.mods.bootstraplauncher=ALL-UNNAMED'
+		}
+		register('client') {  }
+	}
+}
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+dependencies {
+	implementation minecraft.dependency("net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}")
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+test { useJUnitPlatform() }
+processResources {
+	def v = project.version
+	inputs.property 'version', v
+	filesMatching('META-INF/mods.toml') { expand 'version': v }
+}
+java {
+	toolchain.languageVersion = JavaLanguageVersion.of(17)
+	withSourcesJar()
+}
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release = 16
+}
+// Forge expects classes and resources of a mod in one folder while developing.
+sourceSets.main.output.resourcesDir = sourceSets.main.java.destinationDirectory
+jar { from('LICENSE') { rename { "${it}_meanwhile" } }; archiveClassifier = 'dev' }
+// Players' games use Forge's own names for everything in Minecraft, so the finished jar gets those.
+renamer.mappings.from minecraft.dependency.toSrgFile
+renamer.classes(tasks.named('jar', Jar)) { archiveClassifier = '' }

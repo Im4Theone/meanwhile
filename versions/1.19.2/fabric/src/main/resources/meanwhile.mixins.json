@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "dev.meanwhile.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"client": [
+		"AbstractFurnaceMenuAccessor",
+		"GameRendererInvoker"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

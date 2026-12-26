@@ -1,0 +1,11 @@
+pluginManagement {
+	repositories {
+		gradlePluginPortal()
+		maven { url = 'https://maven.minecraftforge.net/' }
+	}
+}
+plugins {
+	// Downloads the right Java for older versions if you do not have it.
+	id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+rootProject.name = 'meanwhile'

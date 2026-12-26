@@ -1,0 +1,30 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/Im4Theone/meanwhile/issues"
+
+[[mods]]
+modId = "meanwhile"
+version = "${version}"
+displayName = "Meanwhile"
+displayURL = "https://im4theone.github.io/meanwhile/"
+logoFile = "meanwhile.png"
+authors = "Im4TheOne"
+description = "Remembers everything you left smelting, brewing and growing, and tells you when it's done."
+
+[[mixins]]
+config = "meanwhile.mixins.json"
+
+[[dependencies.meanwhile]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.3,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.meanwhile]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.3]"
+ordering = "NONE"
+side = "CLIENT"
